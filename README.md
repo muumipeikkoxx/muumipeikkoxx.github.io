@@ -2,6 +2,25 @@
 
 성격 테스트와 심리 테스트를 모아둔 정적 사이트입니다. 빌드 과정이 없어서 `index.html`을 브라우저로 열면 바로 볼 수 있습니다.
 
+**사이트 보기:** https://muumipeikkoxx.github.io
+
+![홈, 시작, 문항, 결과 화면](docs/img/readme-screens.png)
+
+왼쪽부터 홈, 시작, 문항, 결과 화면입니다.
+
+## 들어 있는 테스트
+
+| 테스트 | 종류 | 문항 | 결과 |
+|---|---|---|---|
+| [나의 여행 메이트 유형](https://muumipeikkoxx.github.io/tests/mate/) | 성격 | 7개 | 8가지 |
+| [나의 충전 방식 테스트](https://muumipeikkoxx.github.io/tests/recharge/) | 성격 | 9개 | 8가지 |
+| [숲에서 만난 네 개의 문](https://muumipeikkoxx.github.io/tests/door/) | 심리 | 1개 | 4가지 |
+| [나의 답장 스타일 테스트](https://muumipeikkoxx.github.io/tests/reply/) | 성격 | 7개 | 4가지 |
+
+## 화면 이름표
+
+화면과 각 부분의 이름은 `docs/screen-names.html`에 정리되어 있습니다. 저장소를 내려받아 브라우저로 열면 캡처와 함께 볼 수 있습니다.
+
 ## 새 테스트 추가하기
 
 1. `tests/reply` 폴더를 복사해서 새 이름(영문 소문자)으로 바꿉니다.
