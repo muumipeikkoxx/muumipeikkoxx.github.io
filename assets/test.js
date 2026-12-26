@@ -91,16 +91,24 @@
     const pair = r.pair && T.results[r.pair];
     const title = h("h1", { tabindex: -1 }, r.name);
     const said = h("p", { class: "said", role: "status" });
+    // 앱 안에서 열린 브라우저처럼 새 방식이 막힌 곳에서는 예전 방식으로 복사합니다
+    function oldCopy(text) {
+      const box = h("textarea", { readonly: "", style: "position:fixed;top:0;opacity:0" });
+      box.value = text;
+      document.body.append(box);
+      box.select();
+      const ok = document.execCommand("copy");
+      box.remove();
+      return ok;
+    }
     async function copy() {
-      try {
-        await navigator.clipboard.writeText(url(code));
-        said.textContent = "링크를 복사했어요. 친구에게 붙여넣어 보세요.";
-      } catch {
-        said.textContent = "복사하지 못했어요. 주소창의 링크를 복사해 주세요.";
-      }
+      let ok = true;
+      try { await navigator.clipboard.writeText(url(code)); }
+      catch { ok = oldCopy(url(code)); }
+      said.textContent = ok ? "링크를 복사했어요. 친구에게 붙여넣어 보세요."
+        : "복사하지 못했어요. 주소창의 링크를 복사해 주세요.";
     }
     async function share() {
-      if (!navigator.share) return copy();
       try { await navigator.share({ title: info.title, text: `${T.resultLabel}: ${r.name}`, url: url(code) }); }
       catch (e) { if (e.name !== "AbortError") copy(); }
     }
@@ -115,10 +123,12 @@
       r.tip ? h("div", { class: "tip" }, h("h2", {}, T.tipLabel), h("p", {}, r.tip)) : null,
       pair ? h("div", { class: "pair" }, h("h2", {}, T.pairLabel), h("p", {}, `${pair.name}. ${pair.one}`)) : null,
       h("div", { class: "acts" }, mine
-        ? [h("button", { class: "btn main", type: "button", onclick: share }, "결과 공유하기"),
-           h("button", { class: "btn", type: "button", onclick: restart }, "다시 하기")]
+        ? [h("div", { class: "send" },
+             h("button", { class: "btn main copy", type: "button", onclick: copy }, "링크 복사"),
+             navigator.share ? h("button", { class: "btn share", type: "button", onclick: share }, "앱으로 공유") : null),
+           said,
+           h("button", { class: "btn again", type: "button", onclick: restart }, "다시 하기")]
         : [h("button", { class: "btn main", type: "button", onclick: restart }, "나도 해보기")]),
-      said,
       h("div", { class: "more" }, h("h2", {}, "다른 테스트"),
         h("ul", { class: "list" }, others().map(t => testCard(t, "../../", "h3"))))));
     title.focus({ preventScroll: true });

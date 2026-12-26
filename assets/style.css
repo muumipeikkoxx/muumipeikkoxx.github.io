@@ -94,7 +94,10 @@ h1:focus, h2:focus { outline: none; }
 .pair { margin-top: 24px; padding: 20px 0; border-block: 1px solid var(--line); }
 .pair h2 { font-size: 17px; }
 .acts { margin-top: 28px; }
-.said { min-height: 1.65em; margin-top: 10px; text-align: center; font-size: 15px; color: var(--sub); }
+.send { display: flex; gap: 12px; }
+.send .btn { flex: 1; margin-top: 0; }
+.said:empty { display: none; }
+.said { margin-top: 10px; text-align: center; font-size: 15px; color: var(--sub); }
 .more { margin-top: 40px; }
 .more > h2 { font-size: 22px; }
 .more .list { margin-top: 18px; grid-template-columns: 1fr 1fr; gap: 16px; }

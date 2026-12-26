@@ -1,0 +1,4 @@
+# GitHub Pages가 사이트에 올리지 않을 것 (.nojekyll 파일이 있으면 이 설정이 무시됩니다)
+exclude:
+  - docs
+  - README.md
