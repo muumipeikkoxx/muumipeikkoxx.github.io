@@ -31,10 +31,10 @@ h1:focus, h2:focus { outline: none; }
 .top, .foot { width: 100%; max-width: 1080px; margin-inline: auto; }
 
 /* 홈 */
-.home { width: 100%; max-width: 1080px; margin: 0 auto; padding: 28px 20px 0; }
-.home h1 { font-size: clamp(32px, 6vw, 52px); }
-.home .lead { margin-top: 12px; color: var(--sub); }
-.list { list-style: none; margin-top: 36px; display: grid; gap: 32px 24px; }
+.home { width: 100%; max-width: 1080px; margin: 0 auto; padding: 12px 20px 0; }
+.home h1 { font-size: clamp(28px, 5vw, 44px); }
+.home .lead { margin-top: 8px; color: var(--sub); }
+.list { list-style: none; display: grid; gap: 28px 24px; }
 .card { display: block; text-decoration: none; }
 .card .pic { border-radius: var(--r); overflow: hidden; background: var(--c); }
 .card .pic img { transition: transform .35s ease; }
@@ -42,12 +42,46 @@ h1:focus, h2:focus { outline: none; }
 .card h2, .card h3 { font-size: 21px; margin-top: 14px; }
 .card p { color: var(--sub); margin-top: 4px; font-size: 16px; }
 .card .meta { font-size: 14px; }
-@media (min-width: 700px) {
-  .home { padding-top: 48px; }
-  .list { grid-template-columns: repeat(2, 1fr); }
-  .home .list li:first-child { grid-column: 1 / -1; }
-  .home .list li:first-child .card { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; align-items: center; }
-  .home .list li:first-child h2 { font-size: 32px; margin-top: 0; }
+
+/* 추천 배너 */
+.banner { display: grid; margin-top: 24px; border-radius: 20px; overflow: hidden; background: #f2f5f3; text-decoration: none; }
+.banner .pic { background: var(--c); }
+.banner img { height: 100%; max-height: 170px; object-fit: cover; object-position: 50% 45%; }
+.banner .txt { padding: 16px 18px 18px; }
+.banner h2 { font-size: 22px; margin-top: 2px; }
+.banner .pick { font-size: 14px; font-weight: 650; }
+.banner .desc { margin-top: 4px; font-size: 16px; line-height: 1.55; color: var(--sub); }
+
+/* 검색과 카테고리 */
+.finder { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 28px; }
+.search { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: var(--r); }
+.search:focus-within { border-color: var(--ink); }
+.search svg { width: 22px; flex: none; color: var(--sub); }
+.search input { flex: 1; min-width: 0; height: 46px; border: 0; padding: 0; background: none; color: inherit; font: inherit; outline: none; }
+.search input::placeholder { color: var(--sub); opacity: 1; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 4px 20px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 22px; background: var(--bg); font-size: 16px; line-height: 1.4; }
+.tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 작은 카드 목록 */
+.grid { margin-top: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+.grid .card h3 { font-size: 17px; margin-top: 10px; }
+.grid .card p { display: none; }
+.grid .card .meta { display: block; margin-top: 2px; }
+.empty { padding: 32px 0 8px; text-align: center; }
+#after .btn { max-width: 360px; margin: 28px auto 0; }
+@media (min-width: 720px) {
+  .home { padding-top: 32px; }
+  .banner { grid-template-columns: 1fr 1fr; align-items: center; }
+  .banner img { max-height: 260px; }
+  .banner .txt { padding: 24px 40px; }
+  .banner h2 { font-size: 32px; }
+  .finder { grid-template-columns: minmax(0, 1fr) 300px; align-items: center; margin-top: 36px; }
+  .finder .search { order: 2; }
+  .tabs { margin: 0 -4px; padding: 4px; }
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; }
 }
 
 /* 테스트 */
@@ -103,7 +137,4 @@ h1:focus, h2:focus { outline: none; }
 .more .list { margin-top: 18px; grid-template-columns: 1fr 1fr; gap: 16px; }
 .more .card h3 { font-size: 17px; margin-top: 10px; }
 .more .card p { display: none; }
-@media (min-width: 960px) {
-  .home .list { grid-template-columns: repeat(3, 1fr); }
-}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
