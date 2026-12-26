@@ -1,0 +1,57 @@
+/* 여행 메이트 테스트 전용: 기차표 디자인 */
+body { --navy: #17233f; --ground: #fff; --ink: #17233f; --sub: #4f5a72; --line: #d5dbe8; }
+[data-view="intro"] { --ground: #2f5bea; }
+[data-view="q"] { --ground: #eef2fc; }
+[data-view="result"] { --ground: var(--tc); }
+[data-view="intro"], [data-view="q"] { background: var(--ground); }
+/* 화면 전체 너비로 바탕색을 채웁니다 */
+.top, .hero { background: var(--ground); box-shadow: 0 0 0 100vmax var(--ground); clip-path: inset(0 -100vmax); }
+
+[data-view="intro"], [data-view="intro"] .foot, [data-view="intro"] .meta { color: #fff; }
+[data-view="intro"] .btn.main { background: #ffcb45; border-color: #ffcb45; color: var(--navy); }
+[data-view="intro"] .btn.main:hover { background: #ffd970; }
+[data-view="intro"] :focus-visible { outline-color: #fff; }
+[data-view="intro"] .pic-lg { border-radius: 0; }
+
+/* 문항: 기차가 7개 역을 지나갑니다 */
+.track { height: 28px; border-radius: 0; background: radial-gradient(circle at center, #fff 0 3px, var(--navy) 3.5px 6px, transparent 6.5px) 0 50% / calc(100% / 7) 100%, linear-gradient(var(--navy), var(--navy)) 50% 50% / 86% 2px no-repeat; }
+.track i { position: relative; background: none; border-radius: 0; transition: none; }
+.track i::after { content: ""; position: absolute; top: 5px; right: calc(var(--half) - 15px); width: 30px; height: 18px; border-radius: 5px 12px 5px 5px; background: linear-gradient(#fff, #fff) 5px 4px / 6px 6px no-repeat, linear-gradient(#fff, #fff) 14px 4px / 6px 6px no-repeat, #2f5bea; }
+.opt { border-color: transparent; }
+.opt:active, .opt[aria-pressed="true"] { background: #ffcb45; border-color: var(--navy); }
+
+/* 결과 기차표 */
+[data-view="result"] .stage { padding-top: 0; }
+.hero { padding: 8px 0 36px; }
+.ticket { filter: drop-shadow(0 6px 14px rgb(23 35 63 / .16)); }
+.tk-top, .tk-stub { --n: 11px; background: #fff; }
+.tk-top {
+  padding: 16px 16px 22px; border-radius: 20px 20px 0 0;
+  -webkit-mask: radial-gradient(circle var(--n) at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--n) at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle var(--n) at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--n) at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+.tk-stub {
+  margin: 0; padding: 18px 20px 20px; border-radius: 0 0 20px 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  background: linear-gradient(90deg, var(--line) 60%, #0000 0) 18px 0 / 12px 2px repeat-x #fff;
+  -webkit-mask: radial-gradient(circle var(--n) at 0 0, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--n) at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle var(--n) at 0 0, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--n) at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+.window { border-radius: 14px; overflow: hidden; }
+.result .kicker { margin: 18px 4px 0; font-size: 15px; }
+.result .hero h1 { margin: 2px 4px 0; font-size: clamp(28px, 8.4vw, 38px); font-weight: 800; }
+.result .hero .one { margin: 6px 4px 0; font-size: 17px; }
+.tk-stub dt { font-size: 13px; color: var(--sub); }
+.tk-stub dd { margin: 0; font-weight: 700; font-size: 16px; line-height: 1.4; }
+
+.mates, .places { margin-top: 36px; }
+.mates > h2, .places > h2 { font-size: 22px; }
+.mates ul, .places ul { list-style: none; }
+.mates li { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 18px 0; align-items: start; }
+.mates li + li, .places li + li { border-top: 1px solid var(--line); }
+.thumb { border-radius: 12px; overflow: hidden; border: 4px solid var(--m); }
+.thumb svg { height: 84px; width: auto; margin-left: -38px; max-width: none; }
+.mates .label { font-size: 14px; color: var(--sub); }
+.mates h3, .places h3 { font-size: 18px; }
+.mates h3 + p { margin-top: 4px; }
+.places li { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 14px 0; }
+.places .note { margin-top: 8px; font-size: 14px; color: var(--sub); }
